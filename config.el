@@ -109,6 +109,24 @@
                   major-mode-remap-defaults))
 
 ;; Emacs config
+;; Mode-line color follows Hel state
+(defconst my/mode-line-colors
+  '((normal . "#1e5fd8")   ; blue
+    (insert . "#8a2be2")   ; purple
+    (select . "#228b22"))) ; green
+
+(defun my/update-mode-line-color (&rest _)
+  "Set the `mode-line' background according to the current Hel state."
+  (when (bound-and-true-p hel-mode)
+    (let* ((kind (cond ((eq hel-state 'insert) 'insert)
+                       ((bound-and-true-p hel--extend-selection) 'select)
+                       (t 'normal)))
+           (color (alist-get kind my/mode-line-colors)))
+      (unless (equal (face-attribute 'mode-line :background nil t) color)
+        (set-face-attribute 'mode-line nil :background color)))))
+
+(add-hook 'post-command-hook #'my/update-mode-line-color)
+(add-hook 'window-selection-change-functions #'my/update-mode-line-color)
 
 ;; disable magit-diff upon committing
 (setq magit-commit-show-diff nil)
