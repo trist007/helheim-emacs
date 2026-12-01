@@ -24,6 +24,7 @@
           (inline-open before after))))
 
 (add-hook 'c-mode-hook #'my/c-indent-settings)
+(add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 (add-hook 'c++-mode-hook #'my/c-indent-settings)
 
 (add-hook 'emacs-startup-hook #'delete-other-windows)
@@ -41,7 +42,7 @@
 (add-hook 'server-after-make-frame-hook #'my/apply-font)
 
 (add-hook 'server-after-make-frame-hook
-          (lambda () (bookmark-jump "gamedev")))
+          (lambda () (bookmark-jump "wing-code")))
 
 ;; Disable elpaca from overwritting initial buffer choice
 (add-hook 'elpaca-after-init-hook
@@ -68,7 +69,6 @@
 
 (with-eval-after-load 'hel
   (keymap-unset hel-normal-state-map "<f2>" t)
-  (keymap-set mode-specific-map "g g" #'magit-status)
   )
 
 ;; OS Specific Keybinds
@@ -107,7 +107,11 @@
 (setq major-mode-remap-defaults
       (seq-remove (lambda (e) (memq (car e) '(c-mode c++-mode)))
                   major-mode-remap-defaults))
+
 ;; Emacs config
+
+;; disable magit-diff upon committing
+(setq magit-commit-show-diff nil)
 
 ;; replace Class with Struct in which-function bar at top
 (with-eval-after-load 'cc-menus
@@ -378,12 +382,24 @@
   (interactive)
   (set-face-attribute 'font-lock-function-call-face nil :slant 'normal)
   (custom-set-faces
+   ;; tab bar
+   ;;'(tab-line-mode ((t (:background "#b22222" :foreground "#ffffff" :weight bold))))
+   '(mode-line ((t (:background "#b22222" :foreground "#ffffff" :weight bold))))
+
+   ;; tab bar (centaur-tabs)
+   '(centaur-tabs-default             ((t (:background "#b22222" :foreground "#ffffff"))))
+   '(centaur-tabs-selected            ((t (:background "#b22222" :foreground "#ffffff" :weight bold))))
+   '(centaur-tabs-unselected          ((t (:background "#4a0f0f" :foreground "#cccccc"))))
+   '(centaur-tabs-selected-modified   ((t (:background "#b22222" :foreground "#ffff00" :weight bold))))
+   '(centaur-tabs-unselected-modified ((t (:background "#4a0f0f" :foreground "#ffff00"))))
+   '(centaur-tabs-active-bar-face     ((t (:background "#ffffff"))))
+   
    ;; eglot
-   '(eglot-eglot-highlight-symbol-face ((t :foreground "#ba55d3")))
+   '(eglot-highlight-symbol-face ((t :foreground "#ba55d3")))
    '(font-lock-constant-face       ((t :foreground "#adff2f")))
    '(font-lock-function-call-face  ((t :foreground "#1e90ff")))
    '(font-lock-type-face           ((t :foreground "#1e90ff")))
-
+   
    ;; dired
    '(diredfl-number     ((t :foreground "#ba55d3")))
    '(diredfl-read-priv  ((t :foreground "#1e90ff")))
