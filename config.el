@@ -109,11 +109,18 @@
                   major-mode-remap-defaults))
 
 ;; Emacs config
+
+;; show function parameters
+(add-hook 'eglot-managed-mode-hook
+          (lambda ()
+            (add-hook 'eldoc-documentation-functions #'eglot-signature-eldoc-function nil t))
+          100)
+
 ;; Mode-line color follows Hel state
 (defconst my/mode-line-colors
-  '((normal . "#1e5fd8")   ; blue
-    (insert . "#8a2be2")   ; purple
-    (select . "#228b22"))) ; green
+  '((normal . "#1e35ff")   ; blue
+    (insert . "#782bff")   ; purple
+    (select . "#2a703e"))) ; green
 
 (defun my/update-mode-line-color (&rest _)
   "Set the `mode-line' background according to the current Hel state."
