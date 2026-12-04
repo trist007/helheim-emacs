@@ -24,10 +24,21 @@
           (inline-open before after))))
 
 (add-hook 'c-mode-hook #'my/c-indent-settings)
-(add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
+
+;; Prevent Helheim from enabling rainbow-delimiters-mode
+(with-eval-after-load 'rainbow-delimiters
+  (remove-hook 'prog-mode-hook #'rainbow-delimiters-mode)
+  (remove-hook 'c-mode-common-hook #'rainbow-delimiters-mode))
+
+(add-hook 'prog-mode-hook (lambda () (rainbow-delimiters-mode -1)) 90)
 (add-hook 'c++-mode-hook #'my/c-indent-settings)
 
 (add-hook 'emacs-startup-hook #'delete-other-windows)
+
+(add-hook 'c-mode-hook
+          (lambda ()
+            (setq-local comment-start "// ")
+            (setq-local comment-end "")))
 
 (defun my/apply-font (&optional frame)
   "Apply font settings to FRAME if it is graphical."
