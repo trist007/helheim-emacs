@@ -120,6 +120,28 @@
                   major-mode-remap-defaults))
 
 ;; Emacs config
+(defun my/hel-open-below ()
+  "Open a new line below without auto-indenting."
+  (interactive)
+  (end-of-line)
+  (newline)
+  (hel-insert-state))
+
+(defun my/hel-open-above ()
+  "Open a new line above without auto-indenting."
+  (interactive)
+  (beginning-of-line)
+  (open-line 1)
+  (hel-insert-state))
+
+(with-eval-after-load 'hel
+  (keymap-unset hel-normal-state-map "<f2>" t)
+  (hel-keymap-set hel-normal-state-map "o" #'my/hel-open-below)
+  (hel-keymap-set hel-normal-state-map "O" #'my/hel-open-above))
+;; case senstive LSP function names
+(setq completion-ignore-case nil)
+(setq read-file-name-completion-ignore-case nil)
+(setq read-buffer-completion-ignore-case nil)
 
 ;; show function parameters
 (add-hook 'eglot-managed-mode-hook
