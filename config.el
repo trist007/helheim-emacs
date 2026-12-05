@@ -141,7 +141,9 @@
                        (t 'normal)))
            (color (alist-get kind my/mode-line-colors)))
       (unless (equal (face-attribute 'mode-line :background nil t) color)
-        (set-face-attribute 'mode-line nil :background color)))))
+        (set-face-attribute 'mode-line nil :background color)
+        (set-face-attribute 'pulse-highlight-start-face nil :background "#ff69b4")
+        ))))
 
 (add-hook 'post-command-hook #'my/update-mode-line-color)
 (add-hook 'window-selection-change-functions #'my/update-mode-line-color)
