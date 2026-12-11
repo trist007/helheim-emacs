@@ -71,6 +71,7 @@
 (keymap-global-set "C-x k" #'kill-current-buffer)
 
 ;; Hel KeyBinds
+(hel-keymap-set hel-normal-state-map "*" #'isearch-forward-symbol-at-point)
 (hel-keymap-set hel-normal-state-map "C-e" #'end-of-line)
 
 ;; unassign F2 from eglot-rename
@@ -120,6 +121,15 @@
                   major-mode-remap-defaults))
 
 ;; Emacs config
+
+;; set Corfu's suggestions to have original case of function names
+(with-eval-after-load 'dabbrev
+        (setq dabbrev-case-fold-search nil
+              dabbrev-case-replace nil))
+
+;; increase magit's show recent commit entries
+(setq magit-log-section-commit-count 100)
+
 (defun my/hel-open-below ()
   "Open a new line below without auto-indenting."
   (interactive)
